@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Práctico - Diseño Web 1</title>
+    <!--recuerden vincular el archivo css con la ruta correspondiente-->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <nav class="card nav-section">
+            <a href="#" class="link-inicio">Inicio</a>
+            <a href="https://github.com/EduardoVargasAlvarez" target="_blank" class="btn-github">Ver mi GitHub</a>
+            <button id="darkModeBtn">🌙 Modo Oscuro</button>
+        </nav>
+
+        <header class="card profile-section">
+            <div class="foto-perfil-wrapper">
+                <img src="img/e.JPG" alt="Mi Foto" class="profile-img">
+            </div>
+            <h2>Portafolio - Euquerio Amaya</h2>
+            <p class="description">
+                Durante este curso de Diseño Web 1, he desarrollado habilidades en visual studio code, donde he aprendido
+                la programacion de paginas web y su diseño 
+            </p>
+        </header>
+
+        <section class="card">
+            <h3>Mis Hobbies</h3>
+            <p>Me gusta escuchar musica mientras trabajo en las suits de adobe, en mis tiempos libres suelo leer
+                y mas que todo seguir aprendiendo un poco mas sobre este mundo del diseño.</p>
+        </section>
+
+        <section class="card software-section">
+            <h3>Software de diseño</h3>
+            <div class="software-grid">
+                
+                <div class="software-item">
+                    <img src="img/ps.jpg" alt="Icono PS" class="software-icon">
+                    <span class="software-name">Photoshop</span>
+                </div>
+                
+                <div class="software-item">
+                    <img src="img/illustrator.jpg" alt="Icono AI" class="software-icon">
+                    <span class="software-name">Illustrator</span>
+                </div>
+                
+                <div class="software-item">
+                    <img src="img/shopify.png" alt="Icono Figma" class="software-icon">
+                    <span class="software-name">Shopify</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Lo que me gusta de mi carrera</h3>
+            <ol class="lista-custom">
+                <li>Creacion de paginas web.</li>
+                <li>Creación de identidad visual.</li>
+                <li>Estrategias de contenido digital.</li>
+            </ol>
+        </section>
+
+        <section class="card highlight">
+            <h3>¿Qué más quiero aprender sobre Diseño?</h3>
+            <p>Me interesa mucho aprender sobre animaciones, after effects, adobe premiere y mucho mas sobre visual studio code.</p>
+        </section>
+
+        <section class="card opinion-section">
+            <h3>Opinión sobre el Profesor</h3>
+            <p>""El profesor ha demostrado gran dominio de los temas. Cada clase con el es es muy positiva y de gran enseñanza para nosotros, espero seguir aprendiendo mucho mas de lo que nos puede enseñar""</p>
+            
+            <div class="firma-wrapper">
+                <p>Atentamente: Euquerio el alumno que quiere pasar el examen</p>
+                <img src="img/firma.png" alt="Firma del estudiante" class="firma-img">
+                <p class="profe-name">Est. [Euquerio Amaya Lemus]</p>
+            </div>
+        </section>
+
+        <footer class="card footer-section">
+            <p>Sígueme en mis redes:</p>
+            <div class="social-links">
+                <a href="#" class="https://www.instagram.com/euquerio.al?igsh=MTB6dHhreXU5d3RneA%3D%3D&utm_source=qr">Instagram</a>
+            </div>
+        </footer>
+
+    </div>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  });
+
+  // Selecciona todas las tarjetas
+  const hiddenElements = document.querySelectorAll('.card');
+  hiddenElements.forEach((el) => {
+    el.classList.add('hidden'); // Añade la clase oculta inicialmente
+    observer.observe(el);
+  });
+</script>
+<script>
+  const fecha = new Date();
+  const hora = fecha.getHours();
+  let saludo;
+
+  if (hora >= 6 && hora < 12) {
+    saludo = "¡Buenos días! 🌅";
+  } else if (hora >= 12 && hora < 18) {
+    saludo = "¡Buenas tardes! ☕";
+  } else {
+    saludo = "¡Buenas noches! 🌙";
+  }
+
+  // Cambia el texto del H2 en la sección de perfil
+  document.querySelector('.profile-section h2').textContent = saludo + " Bienvenido a mi Perfil";
+</script>
+<script>
+  const btn = document.getElementById('darkModeBtn');
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-theme');
+    // Cambia el texto del botón
+    if(document.body.classList.contains('dark-theme')) {
+      btn.textContent = "☀️ Modo Claro";
+    } else {
+      btn.textContent = "🌙 Modo Oscuro";
+    }
+  });
+</script>
+</body>
+</html>
